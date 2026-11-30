@@ -9,6 +9,7 @@ patch contract intentionally changes, update the assertion deliberately rather
 than pinning a version literal.
 """
 
+import io
 import json
 import os
 import re
@@ -349,6 +350,50 @@ class PackageManifestTest(unittest.TestCase):
 
             control = pkg.gen_control()["src"].decode("utf-8")
             self.assertIn(f"Version: {package_version}", control)
+            self.assertIn("Package: flutter", control)
+            self.assertIn("Architecture: aarch64", control)
+
+    def test_debuild_includes_installed_size(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp, "flutter")
+            pkg = self._make_package(root)
+            output = Path(tmp, "flutter.deb")
+            payload = b"hello-termux"
+            captured = {}
+
+            def fake_tar(path, data):
+                path = Path(path)
+                data = list(data)
+                captured[path.name] = data
+                if path.name == "data.tar.xz":
+                    with tarfile.open(path, "w:xz") as tf:
+                        info = tarfile.TarInfo("data/data/com.termux/files/usr/bin/x")
+                        info.size = len(payload)
+                        info.mode = 0o755
+                        tf.addfile(info, io.BytesIO(payload))
+                else:
+                    with tarfile.open(path, "w:xz") as tf:
+                        for it in data:
+                            src = it.get("src")
+                            out = str(it["out"])
+                            mod = it.get("mod", 0o644)
+                            if isinstance(src, bytes):
+                                info = tarfile.TarInfo(out)
+                                info.size = len(src)
+                                info.mode = mod
+                                tf.addfile(info, io.BytesIO(src))
+
+            with (
+                patch.object(pkg, "gen_resource", return_value=[]),
+                patch.object(pkg, "gen_scripts", return_value=[]),
+                patch("package.tar", side_effect=fake_tar),
+                patch("package.subprocess.run") as run,
+            ):
+                run.return_value = subprocess.CompletedProcess(args=[], returncode=0)
+                pkg.debuild(output)
+
+            control = captured["control.tar.xz"][0]["src"].decode("utf-8")
+            self.assertIn("Installed-Size: 1", control)
 
     def _make_package(self, root: Path):
         """Build a Package against a minimal temp flutter root.

@@ -369,9 +369,12 @@ class Package:
             **self.defines,
             **extra)
 
-    def gen_control(self):
+    def gen_control(self, extra=None):
         bin = io.BytesIO()
-        for k, v in self.control.items():
+        control = dict(self.control)
+        if extra:
+            control.update(extra)
+        for k, v in control.items():
             bin.write(self.__format__(f'{k}: {v}\n').encode('utf8'))
         return {'out': 'control', 'src': bin.getvalue()}
 
@@ -487,6 +490,15 @@ class Package:
                     return False
         return True
 
+    def installed_size(self, data_tar):
+        """Installed-Size in KiB, matching dpkg-gencontrol semantics."""
+        total = 0
+        with tarfile.open(data_tar) as tf:
+            for member in tf.getmembers():
+                if member.isfile():
+                    total += member.size
+        return (total + 1023) // 1024
+
     def debuild(self, output, section=None):
         output = Path(output or '.').expanduser().resolve()
         if not output.parent.is_dir() or output.is_dir():
@@ -499,8 +511,9 @@ class Package:
 
             with open(info, 'wb+') as f:
                 f.write(b'2.0\n')
-            tar(ctrl, [self.gen_control(), *self.gen_scripts()])
             tar(data, self.gen_resource(section))
+            installed_size = self.installed_size(data)
+            tar(ctrl, [self.gen_control({'Installed-Size': str(installed_size)}), *self.gen_scripts()])
 
             subprocess.run(
                     ['ar', 'rc', output, info, ctrl, data],

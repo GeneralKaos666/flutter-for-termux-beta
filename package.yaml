@@ -11,11 +11,10 @@ control:
   Package: flutter
   Version: $package_version
   Architecture: $architecture
-  Maintainer: mumumusuc <mumumusuc@gmail.com>
-  Pre-Depends: x11-repo
-  Depends: git, which, gtk3, xorgproto, ninja, cmake, clang, pkg-config
-  Homepage: https://www.github.com/flutter/flutter
-  Description: Flutter makes it easy and fast to build beautiful apps for mobile and beyond
+  Maintainer: Ronald Sloan (for termux) <xkiller1177@gmail.com>
+  Depends: git, which, gtk3, xorgproto, ninja, cmake, clang, pkg-config, openjdk-21, wget, curl, unzip, 7zip, binutils, tar, xz-utils
+  Homepage: https://github.com/GeneralKaos666/flutter-for-termux
+  Description: Flutter SDK (stable)
 
 scripts:
   # Maintainer scripts packed into the control archive. postinst runs the
