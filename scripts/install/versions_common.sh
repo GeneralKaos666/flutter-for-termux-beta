@@ -5,15 +5,15 @@
 # every value here in sync with build.toml when cutting a release.
 
 # Flutter release (matches [flutter] tag in build.toml)
-export FLUTTER_VERSION="3.51.0-0.2.pre"
+export FLUTTER_VERSION="3.51.0-0.3.pre"
 # Framework version from `flutter --version --machine` at the pinned revision
 # (matches [flutter] framework_version in build.toml). Translated to Debian
 # tilde form so beta snapshots sort above the last stable but below the next
 # final (3.47.6~0.0.pre+main.<snap>-1 > 3.47.5-1, < 3.47.6-1).
-export FLUTTER_FRAMEWORK_VERSION="3.51.0-0.2.pre"
+export FLUTTER_FRAMEWORK_VERSION="3.51.0-0.3.pre"
 export FLUTTER_PKG_REL="${FLUTTER_PKG_REL:-3}"
-export FLUTTER_SNAPSHOT="20261118.8f89a71"
-export RELEASE_TAG="v3.51.0-0.2.pre-3"
+export FLUTTER_SNAPSHOT="20261201.45805c8"
+export RELEASE_TAG="v3.51.0-0.3.pre-3"
 # Hosted release hash for v3.51.0-0.2.pre-3.
 # Override per run without editing this file: FLUTTER_DEB_SHA256 (wins) or a
 # pre-set EXPECTED_SHA256.

@@ -248,9 +248,9 @@ python3 build.py debuild --arch=arm64
 This will:
 1. Sync the latest `scripts/`, `patches/`, `package.yaml`, `build.toml` from Windows to WSL
 2. Collect all build outputs according to `package.yaml`
-3. Package them into `flutter_3.51.0-0.2.pre-3_aarch64.deb` (derived from `build.toml` via `Build.output('arm64')`; never hardcode a stamped name)
+3. Package them into `flutter_3.51.0-0.3.pre-3_aarch64.deb` (derived from `build.toml` via `Build.output('arm64')`; never hardcode a stamped name)
 
-> Output path: `release/flutter_3.51.0-0.2.pre-3_aarch64.deb`
+> Output path: `release/flutter_3.51.0-0.3.pre-3_aarch64.deb`
 
 ---
 
@@ -258,13 +258,13 @@ This will:
 
 ```powershell
 # Copy from WSL to Windows
-Copy-Item "\\wsl.localhost\Ubuntu\home\YOUR_USER\termux-flutter\release\flutter_3.51.0-0.2.pre-3_aarch64.deb" .
+Copy-Item "\\wsl.localhost\Ubuntu\home\YOUR_USER\termux-flutter\release\flutter_3.51.0-0.3.pre-3_aarch64.deb" .
 
 # Push to the device
-adb push flutter_3.51.0-0.2.pre-3_aarch64.deb /data/local/tmp/
+adb push flutter_3.51.0-0.3.pre-3_aarch64.deb /data/local/tmp/
 
 # Install in Termux
-dpkg -i /data/local/tmp/flutter_3.51.0-0.2.pre-3_aarch64.deb
+dpkg -i /data/local/tmp/flutter_3.51.0-0.3.pre-3_aarch64.deb
 apt-get install -f
 # preinst reclaims the legacy .git/build-only trees, postinst runs post_install.sh.
 # Re-run it only if the install printed a failure.
@@ -303,7 +303,7 @@ If the new Flutter version changes any of these locations, update them:
 ```powershell
 # Update version
 $VER = "3.49.0-0.2.pre"
-$DEB = "flutter_3.51.0-0.2.pre-3_aarch64.deb"
+$DEB = "flutter_3.51.0-0.3.pre-3_aarch64.deb"
 
 # Create the release
 gh release create "$VER" `

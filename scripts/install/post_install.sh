@@ -729,9 +729,9 @@ if ! [ -x "$GIT_BIN" ] && ! command -v "$GIT_BIN" >/dev/null 2>&1; then
 fi
 
 # Load canonical metadata from packaged manifest or embedded source-of-truth constants
-CANONICAL_FLUTTER_VER="3.51.0-0.2.pre"
-CANONICAL_FRAMEWORK_REV="8f89a71e053b014bf8b7c19d19a4de35ea10ddbd"
-CANONICAL_FRAMEWORK_DATE="2026-11-18 18:24:20 -0500"
+CANONICAL_FLUTTER_VER="3.51.0-0.3.pre"
+CANONICAL_FRAMEWORK_REV="45805c891c14ffae3c43197b92a43e589014a460"
+CANONICAL_FRAMEWORK_DATE="2026-12-01 20:01:17 -0500"
 CANONICAL_ENGINE_REV="$local_eng_ver"
 CANONICAL_DART_VER="3.15.0 (build 3.15.0-118.1.beta)"
 CANONICAL_DEVTOOLS_VER="2.62.0"

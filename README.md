@@ -13,7 +13,7 @@ installs into a Termux `$PREFIX` and enables `flutter run`,
 | Flutter   | beta channel |
 | Dart      | 3.14.0-211.1.beta |
 | Architecture | aarch64 (ARM64) only |
-| Package   | `flutter_3.51.0-0.2.pre-3_aarch64.deb` |
+| Package   | `flutter_3.51.0-0.3.pre-3_aarch64.deb` |
 
 Release assets include:
 - `flutter_<tag>-<pkg_rel>_aarch64.deb`
@@ -24,8 +24,8 @@ Release assets include:
 Download (after the first beta build publishes):
 
 ```bash
-RELEASE_TAG=v3.51.0-0.2.pre-3
-DEB="flutter_3.51.0-0.2.pre-3_aarch64.deb"
+RELEASE_TAG=v3.51.0-0.3.pre-3
+DEB="flutter_3.51.0-0.3.pre-3_aarch64.deb"
 BASE_URL="https://github.com/GeneralKaos666/flutter-for-termux-beta/releases/download/${RELEASE_TAG}/"
 
 curl -fSL -o "$DEB" "${BASE_URL}${DEB}"
@@ -34,13 +34,13 @@ sha256sum -c "${DEB}.sha256"
 ```
 
 `v3.51.0-0.2.pre-3` is published with
-`flutter_3.51.0-0.2.pre-3_aarch64.deb` (SHA256
+`flutter_3.51.0-0.3.pre-3_aarch64.deb` (SHA256
 `64c9793b8d9a4c9bdfc269cc24de85c8a72efd7571d87d037fbc44bd436681da`).
 Installers verify that hash and fail closed on a mismatch. To verify a deb
 you built yourself, override the pin per run without editing the repo:
 
 ```bash
-FLUTTER_DEB_SHA256="$(sha256sum flutter_3.51.0-0.2.pre-3_aarch64.deb | awk '{print $1}')" \
+FLUTTER_DEB_SHA256="$(sha256sum flutter_3.51.0-0.3.pre-3_aarch64.deb | awk '{print $1}')" \
   bash install_flutter_complete.sh
 ```
 
@@ -70,8 +70,8 @@ You get the release package plus the on-device Android SDK/toolchain
 ### Manual install
 
 ```bash
-RELEASE_TAG=v3.51.0-0.2.pre-3
-DEB="flutter_3.51.0-0.2.pre-3_aarch64.deb"
+RELEASE_TAG=v3.51.0-0.3.pre-3
+DEB="flutter_3.51.0-0.3.pre-3_aarch64.deb"
 BASE_URL="https://github.com/GeneralKaos666/flutter-for-termux-beta/releases/download/${RELEASE_TAG}/"
 
 curl -fSL -o "$DEB" "${BASE_URL}${DEB}"
