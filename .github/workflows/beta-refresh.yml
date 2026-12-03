@@ -148,6 +148,8 @@ jobs:
               ("framework_revision", "${{ steps.meta.outputs.NEW_REV }}"),
               ("framework_commit_date", "${{ steps.meta.outputs.NEW_DATE }}"),
               ("devtools_version", "${{ steps.meta.outputs.NEW_DEVTOOLS }}"),
+              # New upstream tag => fresh Debian revision sequence starts at 1.
+              ("pkg_rel", "1"),
           ):
               text, n = re.subn(rf"(?m)^{field} = '[^']*'", f"{field} = '{value}'", text)
               if n != 1:
