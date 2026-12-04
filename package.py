@@ -516,7 +516,7 @@ class Package:
             tar(ctrl, [self.gen_control({'Installed-Size': str(installed_size)}), *self.gen_scripts()])
 
             subprocess.run(
-                    ['ar', 'rc', output, info, ctrl, data],
+                    ['ar', 'rDc', output, info, ctrl, data],
                     check=True)
 
         logger.info(f'✓ package built: {output}')
