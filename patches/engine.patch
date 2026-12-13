@@ -346,24 +346,6 @@ diff --git a/engine/src/flutter/shell/testing/BUILD.gn b/engine/src/flutter/shel
    }
  
    metadata = {
-diff --git a/engine/src/flutter/shell/platform/linux/fl_view_accessible.cc b/engine/src/flutter/shell/platform/linux/fl_view_accessible.cc
-index 76c72bf9..8093dff8 100644
---- a/engine/src/flutter/shell/platform/linux/fl_view_accessible.cc
-+++ b/engine/src/flutter/shell/platform/linux/fl_view_accessible.cc
-@@ -2,7 +2,13 @@
- // Use of this source code is governed by a BSD-style license that can be
- // found in the LICENSE file.
- 
-+#if defined(__TERMUX__)
-+extern "C" {
- #include <atk/atk.h>
-+}
-+#else
-+#include <atk/atk.h>
-+#endif
- 
- #include "flutter/shell/platform/linux/fl_accessible_node.h"
- #include "flutter/shell/platform/linux/fl_accessible_text_field.h"
 diff --git a/packages/flutter_tools/lib/src/commands/channel.dart b/packages/flutter_tools/lib/src/commands/channel.dart
 --- a/packages/flutter_tools/lib/src/commands/channel.dart
 +++ b/packages/flutter_tools/lib/src/commands/channel.dart

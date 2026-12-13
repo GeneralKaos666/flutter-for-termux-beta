@@ -217,28 +217,14 @@ class BuildTest(unittest.TestCase):
             '+} else if (current_toolchain == default_toolchain && is_termux && custom_sysroot != "") {',
             patch_contents,
         )
-        self.assertIn("#if defined(__TERMUX__)", patch_contents)
-        self.assertIn(
-            "diff --git a/engine/src/flutter/shell/platform/linux/fl_view_accessible.cc",
-            patch_contents,
-        )
+        # The ATK include must stay untouched: at-spi2-core 2.60.6 (the
+        # pinned Termux package) already declares the header with
+        # G_BEGIN_DECLS. Wrapping it in extern "C" makes glib's
+        # <type_traits> include fail under C linkage.
+        self.assertNotIn("fl_view_accessible.cc", patch_contents)
         self.assertIn("+    if (defined(invoker.libs)) {", patch_contents)
         self.assertIn("+      libs += invoker.libs", patch_contents)
         self.assertIn('+      libs = [ "vk_swiftshader" ]', patch_contents)
-        fl_view_accessible_hunk = re.search(
-            r"\+\+\+ b/engine/src/flutter/shell/platform/linux/fl_view_accessible\.cc\n"
-            r"@@ -\d+,\d+ \+\d+,\d+ @@\n"
-            r"(?P<body>.*?)(?:\ndiff --git |\Z)",
-            patch_contents,
-            re.DOTALL,
-        )
-        self.assertIsNotNone(fl_view_accessible_hunk)
-        fl_view_accessible_hunk_body = fl_view_accessible_hunk.group("body")
-        self.assertIn("+#if defined(__TERMUX__)", fl_view_accessible_hunk_body)
-        self.assertIn("+#include <atk/atk.h>", fl_view_accessible_hunk_body)
-        self.assertIn("+#else", fl_view_accessible_hunk_body)
-        self.assertIn('+extern "C" {', fl_view_accessible_hunk_body)
-        self.assertIn("+#endif", fl_view_accessible_hunk_body)
 
         # Matches the added-file hunk for termux BUILD.gn and captures:
         # 1) declared added-line count in "@@ -0,0 +1,N @@" and 2) hunk body.
