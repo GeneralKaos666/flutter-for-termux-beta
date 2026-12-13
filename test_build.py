@@ -237,7 +237,7 @@ class BuildTest(unittest.TestCase):
         self.assertIn("+#if defined(__TERMUX__)", fl_view_accessible_hunk_body)
         self.assertIn("+#include <atk/atk.h>", fl_view_accessible_hunk_body)
         self.assertIn("+#else", fl_view_accessible_hunk_body)
-        self.assertIn(' extern "C" {', fl_view_accessible_hunk_body)
+        self.assertIn('+extern "C" {', fl_view_accessible_hunk_body)
         self.assertIn("+#endif", fl_view_accessible_hunk_body)
 
         # Matches the added-file hunk for termux BUILD.gn and captures:

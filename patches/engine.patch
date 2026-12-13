@@ -347,19 +347,19 @@ diff --git a/engine/src/flutter/shell/testing/BUILD.gn b/engine/src/flutter/shel
  
    metadata = {
 diff --git a/engine/src/flutter/shell/platform/linux/fl_view_accessible.cc b/engine/src/flutter/shell/platform/linux/fl_view_accessible.cc
-index df3a986a..02f8ae9d 100644
+index 76c72bf9..8093dff8 100644
 --- a/engine/src/flutter/shell/platform/linux/fl_view_accessible.cc
 +++ b/engine/src/flutter/shell/platform/linux/fl_view_accessible.cc
-@@ -4,9 +4,13 @@
+@@ -2,7 +2,13 @@
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file.
  
- // Workaround missing C code compatibility in ATK header.
- // Fixed in https://gitlab.gnome.org/GNOME/at-spi2-core/-/merge_requests/219
 +#if defined(__TERMUX__)
-+#include <atk/atk.h>
-+#else
- extern "C" {
++extern "C" {
  #include <atk/atk.h>
- }
++}
++#else
++#include <atk/atk.h>
 +#endif
  
  #include "flutter/shell/platform/linux/fl_accessible_node.h"
