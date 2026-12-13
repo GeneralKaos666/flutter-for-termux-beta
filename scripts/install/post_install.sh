@@ -729,12 +729,12 @@ if ! [ -x "$GIT_BIN" ] && ! command -v "$GIT_BIN" >/dev/null 2>&1; then
 fi
 
 # Load canonical metadata from packaged manifest or embedded source-of-truth constants
-CANONICAL_FLUTTER_VER="3.51.0-0.3.pre"
-CANONICAL_FRAMEWORK_REV="45805c891c14ffae3c43197b92a43e589014a460"
-CANONICAL_FRAMEWORK_DATE="2026-12-01 20:01:17 -0500"
+CANONICAL_FLUTTER_VER="3.52.0-0.1.pre"
+CANONICAL_FRAMEWORK_REV="4c0747575830a9ba9c3355977ccb53fabe6a6657"
+CANONICAL_FRAMEWORK_DATE="2026-12-11 13:13:33 -0800"
 CANONICAL_ENGINE_REV="$local_eng_ver"
-CANONICAL_DART_VER="3.15.0 (build 3.15.0-118.1.beta)"
-CANONICAL_DEVTOOLS_VER="2.62.0"
+CANONICAL_DART_VER="3.15.0 (build 3.15.0-235.1.beta)"
+CANONICAL_DEVTOOLS_VER="2.63.0"
 CANONICAL_CHANNEL="beta"
 CANONICAL_REPO_URL="https://github.com/flutter/flutter.git"
 

@@ -6,7 +6,7 @@ Build a Flutter deb package with Android gen_snapshot from scratch.
 
 This branch (`beta`) builds the Flutter `main` channel instead of
 stable: `build.toml [flutter] tag` is `main`, so the produced deb is
-`flutter_3.51.0-0.3.pre-1_aarch64.deb`. The beta pre-release
+`flutter_3.52.0-0.1.pre-1_aarch64.deb`. The beta pre-release
 `v3.51.0-0.2.pre-3` publishes from the hosted build; `main`-channel releases are not.
 
 - Refresh loop: `python3 build.py clone --force`, verify `patches/*.patch`
@@ -33,9 +33,9 @@ stable: `build.toml [flutter] tag` is `main`, so the produced deb is
 
 | Item | Value |
 |------|----|
-| Flutter tag | `3.51.0-0.3.pre` |
+| Flutter tag | `3.52.0-0.1.pre` |
 | Engine revision | `8f89a71` |
-| Package | `flutter_3.51.0-0.3.pre-1_aarch64.deb` |
+| Package | `flutter_3.52.0-0.1.pre-1_aarch64.deb` |
 | Package size | `117710340 bytes (~112 MiB)` |
 | SHA256 | `a35c2fcddf172661d301f364490e99c666caea5248bc5dee9a9d0ad18c424584` |
 | Device smoke | Samsung SM-X716B / Android 16 / Termux |
@@ -221,7 +221,7 @@ python3 build.py debuild --arch=arm64
 
 After the build completes, the deb package is located at:
 ```
-release/flutter_3.51.0-0.3.pre-1_aarch64.deb
+release/flutter_3.52.0-0.1.pre-1_aarch64.deb
 ```
 
 ## deb Package Contents
@@ -303,7 +303,7 @@ The Flutter Engine source is about 30GB and the build output about 20GB, so you 
 After installing the deb, run the following in Termux:
 
 ```bash
-dpkg -i flutter_3.51.0-0.3.pre-1_aarch64.deb
+dpkg -i flutter_3.52.0-0.1.pre-1_aarch64.deb
 apt --fix-broken install -y
 bash $PREFIX/share/flutter/post_install.sh
 source $PREFIX/etc/profile.d/flutter.sh
