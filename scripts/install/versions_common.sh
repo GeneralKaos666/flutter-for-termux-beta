@@ -17,7 +17,7 @@ export RELEASE_TAG="v3.52.0-0.1.pre-1"
 # Hosted release hash for v3.51.0-0.2.pre-3.
 # Override per run without editing this file: FLUTTER_DEB_SHA256 (wins) or a
 # pre-set EXPECTED_SHA256.
-export EXPECTED_SHA256="${FLUTTER_DEB_SHA256:-${EXPECTED_SHA256:-a35c2fcddf172661d301f364490e99c666caea5248bc5dee9a9d0ad18c424584}}"
+export EXPECTED_SHA256="${FLUTTER_DEB_SHA256:-${EXPECTED_SHA256:-4451a17fa2775994478f2f63f2ea00ed190f614722668823573471d03753bea2}}"
 # dpkg versions must start with a digit. Stable and pre tags pass through; branch
 # snapshots use the framework version in Debian tilde form plus the snapshot
 # stamp (3.47.6~0.0.pre+main.YYYYMMDD.hash) so installs move forward from the

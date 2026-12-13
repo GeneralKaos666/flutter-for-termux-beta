@@ -12,7 +12,7 @@ export HOME=/data/data/com.termux/files/home
 export TMPDIR=$PREFIX/tmp
 export RELEASE_TAG=${RELEASE_TAG:-v3.52.0-0.1.pre-1}
 export FLUTTER_VERSION=${FLUTTER_VERSION:-3.52.0-0.1.pre}
-export EXPECTED_SHA256=${FLUTTER_DEB_SHA256:-${EXPECTED_SHA256:-a35c2fcddf172661d301f364490e99c666caea5248bc5dee9a9d0ad18c424584}}
+export EXPECTED_SHA256=${FLUTTER_DEB_SHA256:-${EXPECTED_SHA256:-4451a17fa2775994478f2f63f2ea00ed190f614722668823573471d03753bea2}}
 
 source "$(dirname "$0")/../install/lib_common.sh" || {
 	echo "Fetching lib_common.sh..."

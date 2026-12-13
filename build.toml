@@ -13,10 +13,10 @@ framework_commit_date = '2026-12-11 13:13:33 -0800'
 devtools_version = '2.63.0'
 # SHA256 of the published flutter_<tag>-<pkg_rel>_aarch64.deb release asset.
 # Installers fail closed when this is absent or does not match the download.
-sha256 = 'a35c2fcddf172661d301f364490e99c666caea5248bc5dee9a9d0ad18c424584'
+sha256 = '4451a17fa2775994478f2f63f2ea00ed190f614722668823573471d03753bea2'
 # Asset that the sha256 above belongs to. A pin naming another asset is stale
 # (new package revision not yet published) and is skipped by pre-publish checks.
-sha256_asset = 'flutter_3.51.0-0.3.pre-1_aarch64.deb'
+sha256_asset = 'flutter_3.52.0-0.1.pre-1_aarch64.deb'
 
 [ndk]
 api = 26 # >=26

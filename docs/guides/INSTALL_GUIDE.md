@@ -17,8 +17,8 @@ This guide covers `flutter_3.52.0-0.1.pre-1_aarch64.deb` on ARM64 Termux:
 | Dart VM (`dartvm`) | post-install `dartvm` resolves to Dart 3.15.0-118.1.beta (`android_arm64`) |
 
 | Test device | Samsung SM-X716B / Android 16 / ARM64 (reference smoke device) |
-| deb size | 117710340 bytes (~112 MiB) |
-| SHA256 | `a35c2fcddf172661d301f364490e99c666caea5248bc5dee9a9d0ad18c424584` |
+| deb size | 109323944 bytes (~104 MiB) |
+| SHA256 | `4451a17fa2775994478f2f63f2ea00ed190f614722668823573471d03753bea2` |
 
 ## System Requirements
 
@@ -50,7 +50,7 @@ cd ~
 # SHA256 pin and fails closed on a mismatch.
 wget https://github.com/GeneralKaos666/flutter-for-termux-beta/releases/download/v3.52.0-0.1.pre-1/flutter_3.52.0-0.1.pre-1_aarch64.deb
 sha256sum flutter_3.52.0-0.1.pre-1_aarch64.deb
-# Expected: a35c2fcddf172661d301f364490e99c666caea5248bc5dee9a9d0ad18c424584
+# Expected: 4451a17fa2775994478f2f63f2ea00ed190f614722668823573471d03753bea2
 # For a deb you built yourself, pass the hash per run instead of editing the
 # repo:
 #   FLUTTER_DEB_SHA256="$(sha256sum flutter_3.52.0-0.1.pre-1_aarch64.deb | awk '{print $1}')" \
