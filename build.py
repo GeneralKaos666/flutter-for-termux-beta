@@ -196,7 +196,6 @@ class Build:
             "--linux-cpu",
             arch,
             "--enable-fontconfig",
-            "--no-goma",
             "--no-backtrace",
             "--clang",
             "--lto",
