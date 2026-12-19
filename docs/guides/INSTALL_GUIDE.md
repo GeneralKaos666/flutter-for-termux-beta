@@ -1,6 +1,6 @@
 # Termux Flutter beta Installation Guide
 
-This guide covers `flutter_3.52.0-0.1.pre-1_aarch64.deb` on ARM64 Termux:
+This guide covers `flutter_3.52.0-0.2.pre-1_aarch64.deb` on ARM64 Termux:
 
 - `flutter doctor -v`
 - `flutter create`
@@ -48,15 +48,15 @@ pkg install -y x11-repo git wget curl unzip openjdk-21 aapt2 android-tools cmake
 cd ~
 # NOTE (beta): v3.51.0-0.2.pre-3 is published. The installer verifies the
 # SHA256 pin and fails closed on a mismatch.
-wget https://github.com/GeneralKaos666/flutter-for-termux-beta/releases/download/v3.52.0-0.1.pre-1/flutter_3.52.0-0.1.pre-1_aarch64.deb
-sha256sum flutter_3.52.0-0.1.pre-1_aarch64.deb
+wget https://github.com/GeneralKaos666/flutter-for-termux-beta/releases/download/v3.52.0-0.2.pre-1/flutter_3.52.0-0.2.pre-1_aarch64.deb
+sha256sum flutter_3.52.0-0.2.pre-1_aarch64.deb
 # Expected: 4451a17fa2775994478f2f63f2ea00ed190f614722668823573471d03753bea2
 # For a deb you built yourself, pass the hash per run instead of editing the
 # repo:
-#   FLUTTER_DEB_SHA256="$(sha256sum flutter_3.52.0-0.1.pre-1_aarch64.deb | awk '{print $1}')" \
+#   FLUTTER_DEB_SHA256="$(sha256sum flutter_3.52.0-0.2.pre-1_aarch64.deb | awk '{print $1}')" \
 #     bash install_flutter_complete.sh
 
-dpkg -i flutter_3.52.0-0.1.pre-1_aarch64.deb
+dpkg -i flutter_3.52.0-0.2.pre-1_aarch64.deb
 apt --fix-broken install -y
 
 # The deb's postinst already ran this; re-run it only if the install printed a

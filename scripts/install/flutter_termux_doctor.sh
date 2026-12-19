@@ -81,9 +81,9 @@ if [ ! -f "$MANIFEST_PATH" ] && [ -f "$FLUTTER_BASE_DIR/bin/cache/canonical_mani
     MANIFEST_PATH="$FLUTTER_BASE_DIR/bin/cache/canonical_manifest.json"
 fi
 
-EXP_VER="3.52.0-0.1.pre"
+EXP_VER="3.52.0-0.2.pre"
 EXP_CHANNEL="beta"
-EXP_REV="4c0747575830a9ba9c3355977ccb53fabe6a6657"
+EXP_REV="b351702df555f55bce10eee760f8384477644750"
 EXP_DART="3.15.0 (build 3.15.0-235.1.beta)"
 if [ -f "$MANIFEST_PATH" ]; then
     m_v="$(grep -o '"flutter_version": *"[^"]*"' "$MANIFEST_PATH" 2>/dev/null | cut -d'"' -f4 || echo "")"
