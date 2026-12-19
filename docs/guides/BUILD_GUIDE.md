@@ -36,8 +36,8 @@ stable: `build.toml [flutter] tag` is `main`, so the produced deb is
 | Flutter tag | `3.52.0-0.2.pre` |
 | Engine revision | `8f89a71` |
 | Package | `flutter_3.52.0-0.2.pre-1_aarch64.deb` |
-| Package size | `109323944 bytes (~104 MiB)` |
-| SHA256 | `4451a17fa2775994478f2f63f2ea00ed190f614722668823573471d03753bea2` |
+| Package size | `108265728 bytes (~103 MiB)` |
+| SHA256 | `9a7cbeea858a4c2b4ba4b9baf1c65d640b63ba753334731d581fd790e4ee1adb` |
 | Device smoke | Samsung SM-X716B / Android 16 / Termux |
 
 Note these (first observed around 3.47.5) on this branch:

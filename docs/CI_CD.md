@@ -190,7 +190,7 @@ asset with the default input:
 
 ```text
 deb_url: https://github.com/GeneralKaos666/flutter-for-termux-beta/releases/download/v3.51.0-0.2.pre-3/flutter_3.51.0-0.2.pre-3_aarch64.deb
-expected_sha256: 4451a17fa2775994478f2f63f2ea00ed190f614722668823573471d03753bea2
+expected_sha256: 9a7cbeea858a4c2b4ba4b9baf1c65d640b63ba753334731d581fd790e4ee1adb
 ```
 
 Required self-hosted environment:

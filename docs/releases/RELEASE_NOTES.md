@@ -9,8 +9,8 @@ This package brings the Termux Flutter SDK to Flutter beta. You get post-v3.44.2
 | Item | Value |
 |------|-------|
 | Package | `flutter_3.52.0-0.2.pre-1_aarch64.deb` |
-| Size | `109323944 bytes (~104 MiB)` |
-| SHA256 | `4451a17fa2775994478f2f63f2ea00ed190f614722668823573471d03753bea2` |
+| Size | `108265728 bytes (~103 MiB)` |
+| SHA256 | `9a7cbeea858a4c2b4ba4b9baf1c65d640b63ba753334731d581fd790e4ee1adb` |
 | Flutter | 3.51.0-0.2.pre (beta) |
 | Flutter Tools Dart | 3.15.0-118.1.beta |
 | Dart VM | post-install `dartvm` resolves to Dart 3.15.0-118.1.beta (`android_arm64`) |
